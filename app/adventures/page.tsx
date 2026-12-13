@@ -139,9 +139,9 @@ export default function AdventuresPage() {
         />
         <div className="relative flex flex-col gap-6 px-5 pb-28 md:flex-row md:items-end md:justify-between md:gap-12 md:px-14 md:pb-[72px]">
           <h1 className="display text-[clamp(3.25rem,7.5vw,7rem)] text-cream">
-            <span className="md:whitespace-nowrap">Where the map</span>
+            <span className="md:whitespace-nowrap">Inner journeys</span>
             <br />
-            <span className="text-gold">runs out</span>
+            <span className="text-gold">through adventure</span>
           </h1>
           <p className="max-w-[380px] text-lg leading-relaxed text-cream">
             Once a year I go fully solo - to clear my head, meet whoever I am out there and fix my
