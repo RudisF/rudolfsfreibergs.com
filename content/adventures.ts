@@ -25,8 +25,8 @@ export const adventures: Adventure[] = [
     slug: "nepal",
     title: ["Two months in", "Nepal"],
     paragraphs: [
-      "I spent two months in Nepal studying sound vibrations and meditation alongside leaders from politics, economics and technology.",
-      "Afterward, a close friend from my time in Peru and I headed into the Himalayas for the hardest trek of our lives. The Three Passes loop: Kongma La, Cho La, Renjo La. 160 kilometres. The cost of keeping still, paid in altitude.",
+      "I spent two months in Nepal studying sound vibrations and meditation.",
+      "The rest of the trip was for friendship: a close friend from Sacramento and I headed into the Himalayas for the hardest trek of our lives. The Three Passes loop: Kongma La, Cho La, Renjo La. 160 km. The cost of keeping still, paid in altitude.",
     ],
     mosaic: "wide-top",
     photos: [

@@ -144,8 +144,8 @@ export default function AdventuresPage() {
             <span className="text-gold">runs out</span>
           </h1>
           <p className="max-w-[380px] text-lg leading-relaxed text-cream">
-            Once a year I go fully solo where the map runs out - to clear my head and meet whoever I
-            am when no one is watching.
+            Once a year I go fully solo - to clear my head, meet whoever I am out there and fix my
+            direction.
           </p>
         </div>
       </section>
