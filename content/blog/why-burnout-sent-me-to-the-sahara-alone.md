@@ -4,6 +4,7 @@ description: "Existential burnout isn't about long hours. What mine looked like,
 date: "2026-12-14"
 tags: ["Reflections"]
 author: "Rudolfs Freibergs"
+cover: "/images/blog/sahara-burnout-cover.jpg"
 ---
 
 If burnout came from just hard work, life would be simple.
