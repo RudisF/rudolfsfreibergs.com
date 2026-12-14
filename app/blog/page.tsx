@@ -21,7 +21,7 @@ function formatDate(iso: string) {
 }
 
 function metaLine(post: PostMeta) {
-  return [post.tags[0], formatDate(post.date), post.readingTime].filter(Boolean).join(" · ");
+  return [formatDate(post.date), post.readingTime].join(" · ");
 }
 
 function Feature({ post }: { post: PostMeta }) {

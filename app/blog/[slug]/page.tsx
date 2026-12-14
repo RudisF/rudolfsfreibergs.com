@@ -100,16 +100,15 @@ export default async function PostPage({ params }: { params: { slug: string } })
           </Link>
           <h1 className="display mt-6 text-[clamp(2.5rem,6vw,4.5rem)] text-cream">{post.title}</h1>
           <p className="meta mt-6 text-on-navy">
-            <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingTime} ·{" "}
-            {post.author}
+            <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingTime}
           </p>
         </div>
       </header>
 
       <div className="bg-paper text-ink">
-        <Container className="py-14 md:py-20">
+        <Container className="py-10 md:py-14">
           <article className="mx-auto max-w-2xl">
-            <div className="prose prose-ink prose-lg">
+            <div className="prose prose-ink prose-lg prose-h2:mb-3 prose-h2:mt-12 prose-p:my-4 prose-ol:my-3 prose-ul:my-3 prose-li:my-1 prose-p:leading-relaxed prose-li:leading-relaxed [&_li>p]:my-0 [&_p:has(+ol)]:mb-2 [&_p:has(+ul)]:mb-2 [&>p:first-of-type]:text-[1.6rem] [&>p:first-of-type]:font-semibold [&>p:first-of-type]:leading-snug [&>p:first-of-type]:text-ink">
               <Content />
             </div>
 
