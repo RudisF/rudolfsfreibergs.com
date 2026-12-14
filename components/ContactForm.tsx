@@ -5,8 +5,8 @@ import { useSearchParams } from "next/navigation";
 
 const TOPICS = [
   { label: "Speaking", slug: "speaking" },
-  { label: "Corporate or work", slug: "corporate-or-work" },
-  { label: "Sauna or session", slug: "sauna-or-session" },
+  { label: "Work", slug: "corporate-or-work" },
+  { label: "Sauna", slug: "sauna-or-session" },
   { label: "Adventures", slug: "adventures" },
   { label: "Just say hi", slug: "just-say-hi" },
 ] as const;

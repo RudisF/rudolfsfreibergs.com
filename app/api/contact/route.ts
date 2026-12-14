@@ -6,7 +6,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = "contact@rudolfsfreibergs.com";
 const TO = "rudis.freibergs@gmail.com";
 
-const TOPICS = ["Speaking", "Corporate or work", "Sauna or session", "Adventures", "Just say hi"];
+const TOPICS = ["Speaking", "Work", "Sauna", "Adventures", "Just say hi"];
 
 const MAX_NAME = 100;
 const MAX_EMAIL = 254;
