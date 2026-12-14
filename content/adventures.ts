@@ -45,11 +45,10 @@ export const adventures: Adventure[] = [
   {
     year: 2025,
     slug: "mauritania",
-    title: ["Solo across", "the Sahara"],
+    title: ["Solo across", "the Western Sahara"],
     paragraphs: [
-      "On the edge of an iron ore train, moving through hundreds of miles of nothing, the scale of the world shifts. No notifications. No distractions to save you from yourself.",
-      "Once a year now, I go somewhere that strips away my credentials, my context, my certainties.",
-      "Covered in black dust under too many stars, I realised uncertainty is not a sign of a broken strategy.",
+      "Burning with fever, a cigar between my teeth, I sat alone on the edge of an iron ore train, moving through hundreds of kilometers of nothing.",
+      "Once a year, I go somewhere that strips away my credentials, my context, my certainties.",
     ],
     mosaic: "tall-left",
     photos: [
@@ -79,7 +78,7 @@ export const adventures: Adventure[] = [
     title: ["Half a year in", "Peru"],
     paragraphs: [
       "Six months in Peru. Three expeditions deep into the Amazon: trekking under canopy that swallows the light, sleeping in outposts, fishing for piranhas off the side of a boat.",
-      "Ceremonies with shamans who do not ask where it hurts, but look for the source of the weight you carry. That is what pulled me, years later, into formal training with the Foundation for Shamanic Studies.",
+      "This trip is what led me to study with the Foundation for Shamanic Studies.",
     ],
     mosaic: "wide-top",
     photos: [
