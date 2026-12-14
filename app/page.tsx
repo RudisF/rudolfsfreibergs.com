@@ -65,21 +65,21 @@ const MAIN_PRACTICES: Practice[] = [
 const MORE_PRACTICES: Practice[] = [
   {
     title: ["Buddhist", "meditation"],
-    text: "Shamatha and Vipassana at Kopan Monastery, Nepal. Usable on a regular Tuesday.",
+    text: "Shamatha and Vipassana, practiced in the Buddhist tradition at Kopan Monastery, Nepal.",
     image: "/images/soulful/Kopan_Monastery.JPG",
     alt: "Meditation hall at Kopan Monastery",
     position: "50% 55%",
   },
   {
     title: ["Positive", "psychology"],
-    text: "Daily actions aligned with values. Negative emotions read as signals.",
+    text: "Daily actions aligned with values, backed by studies from the University of Pennsylvania.",
     image: "/images/soulful/Positive_Psychology.PNG",
     alt: "Positive Psychology certificate, University of Pennsylvania",
     position: "50% 30%",
   },
   {
     title: ["", "Shamanism"],
-    text: "Rhythmic drumming, not hallucinogens. Foundation for Shamanic Studies.",
+    text: "Rhythmic drumming, combining training from the Foundation for Shamanic Studies with experience from Peru.",
     image: "/images/soulful/Shamanism.jpg",
     alt: "Shamanic ceremony in the Amazon",
     position: "50% 45%",

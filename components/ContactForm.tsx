@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 
 const TOPICS = [
@@ -14,7 +14,6 @@ const TOPICS = [
 type TopicLabel = (typeof TOPICS)[number]["label"];
 
 type Status = "idle" | "loading" | "success" | "error";
-type SubStatus = "idle" | "loading" | "success" | "error";
 
 const inputClass =
   "w-full border border-[#151515] bg-cream/35 px-4 text-base text-[#151515] placeholder:text-on-sand/70 focus:outline-none focus:ring-2 focus:ring-navy";
@@ -35,10 +34,6 @@ export default function ContactForm({ initialTopic }: { initialTopic?: string })
   const [company, setCompany] = useState(""); // honeypot
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
-
-  // Success-state subscribe checkbox
-  const [subscribed, setSubscribed] = useState(false);
-  const [subStatus, setSubStatus] = useState<SubStatus>("idle");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -70,24 +65,6 @@ export default function ContactForm({ initialTopic }: { initialTopic?: string })
     }
   }
 
-  async function handleSubscribeToggle(e: ChangeEvent<HTMLInputElement>) {
-    const checked = e.target.checked;
-    setSubscribed(checked);
-    if (!checked || subStatus === "success") return;
-
-    setSubStatus("loading");
-    try {
-      const res = await fetch("/api/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      setSubStatus(res.ok ? "success" : "error");
-    } catch {
-      setSubStatus("error");
-    }
-  }
-
   // ── Success state ──────────────────────────────────────────────────────────
   if (status === "success") {
     return (
@@ -98,26 +75,6 @@ export default function ContactForm({ initialTopic }: { initialTopic?: string })
         <p className="mt-4 text-lg leading-relaxed text-on-navy">
           Thanks for reaching out - I&apos;ll get back to you soon.
         </p>
-
-        <label className="mt-8 flex cursor-pointer items-center gap-3 text-base text-cream">
-          <input
-            type="checkbox"
-            checked={subscribed}
-            onChange={handleSubscribeToggle}
-            disabled={subStatus === "loading" || subStatus === "success"}
-            className="h-5 w-5 shrink-0 accent-gold"
-          />
-          Also subscribe me to field notes
-        </label>
-
-        {subStatus === "success" && (
-          <p className="mt-3 text-sm text-on-navy">
-            You&apos;re on the list - no noise, just field notes.
-          </p>
-        )}
-        {subStatus === "error" && (
-          <p className="mt-3 text-sm text-[#f27860]">Couldn&apos;t subscribe - please try again.</p>
-        )}
       </div>
     );
   }

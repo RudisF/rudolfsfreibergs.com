@@ -1,5 +1,4 @@
 import Link from "next/link";
-import NewsletterForm from "@/components/NewsletterForm";
 
 const SITE_LINKS = [
   { href: "/", label: "About me" },
@@ -20,16 +19,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-sand text-[#151515]">
-      <div className="grid grid-cols-1 gap-12 px-5 pb-10 pt-14 md:grid-cols-3 md:gap-16 md:px-14 md:pt-16">
-        {/* Newsletter */}
-        <div className="flex flex-col gap-4">
-          <h2 className="display text-[32px]">Stories by email</h2>
-          <p className="text-base leading-relaxed text-on-sand">
-            Expedition updates, new films and occasional reflections.
-          </p>
-          <NewsletterForm />
-        </div>
-
+      <div className="grid grid-cols-1 gap-12 px-5 pb-10 pt-14 md:grid-cols-2 md:gap-16 md:px-14 md:pt-16">
         {/* Links */}
         <nav
           aria-label="Footer"
@@ -63,7 +53,7 @@ export default function Footer() {
         {/* B:Engage */}
         <a
           href="https://b2b-engagement.com/"
-          className="group flex flex-col gap-3.5 self-start bg-navy p-7 text-cream"
+          className="group flex flex-col gap-3.5 self-start bg-navy p-7 text-cream md:max-w-[420px] md:justify-self-end"
         >
           <span className="text-[30px] font-black tracking-[-0.04em]">
             B<span className="text-gold">:</span>Engage
