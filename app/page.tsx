@@ -36,8 +36,6 @@ const WORK_PHOTOS: WorkPhoto[] = [
   },
 ];
 
-const PITCH =
-  "A B2B practice that engages buyers on a human level. Fractional CMO for B2B software, SaaS and commerce companies: ABM, outbound engines and marketing operations.";
 
 type Practice = {
   title: [string, string];
@@ -144,16 +142,13 @@ export default function HomePage() {
         />
         <div className="relative z-20 flex flex-col gap-7 px-5 pb-28 md:px-14 md:pb-16">
           <h1 className="display animate-fade-up text-[clamp(2.4rem,7vw,6.25rem)] text-cream">
-            No noise.
-            <br />
             <span className="text-gold">Travel stories</span> and
             <br />
             personal reflections
           </h1>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
             <p className="max-w-[640px] text-lg leading-relaxed text-cream md:text-xl">
-              A traveler with 8 years of experience across IT and marketing, I write to turn raw
-              internal moments into human-first stories where readers finally feel understood.
+              I write to turn raw internal moments into reflections where readers feel understood.
             </p>
             <Link href="/adventures#mauritania" className="btn-gold self-start md:self-auto">
               Start with the Sahara <span aria-hidden>→</span>
@@ -184,9 +179,13 @@ export default function HomePage() {
           </h2>
           <div className="flex max-w-[600px] flex-col gap-5 text-base leading-relaxed text-on-sand md:text-lg">
             <p>
-              My days run on the high-demand rhythms of corporate IT, B2B marketing and customer
-              engagement. To stay whole, I balance that intensity with quieter practices: sound
-              therapy and traditional sauna ceremonies.
+              My days run on the high-demand rhythm of enterprise IT and B2B marketing, on the world
+              stage.
+            </p>
+            <p>
+              To stay whole, I balance that intensity with solo adventures that help me fix my
+              trajectory. They are my strongest tool for exploring my inner self and aligning with
+              the world and my values.
             </p>
             <p>
               Sitting in meditation at Kopan Monastery in Nepal, I decided to bring these stories
@@ -221,13 +220,12 @@ export default function HomePage() {
         </div>
 
         <div className="flex flex-col justify-center gap-6 px-5 pb-10 pt-14 md:gap-8 md:px-16 lg:py-[72px]">
-          <p className="meta text-gold">What I do</p>
           <h2 id="work-heading" className="display text-[clamp(2.4rem,4.2vw,3.75rem)] text-cream">
-            Most deals are decided <span className="text-gold">before the first call.</span> I work
-            on that part.
+            What I do <span className="whitespace-nowrap text-gold">for a living</span>
           </h2>
           <p className="max-w-[560px] text-base leading-relaxed text-on-navy md:text-[19px]">
-            {PITCH}
+            After Nepal, I started my own B2B marketing consultancy, working as a fractional GTM
+            lead and CMO for companies that come to me through referrals.
           </p>
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
             <p
@@ -251,7 +249,7 @@ export default function HomePage() {
       <section id="soulful" aria-labelledby="mshape-heading" className="scroll-mt-20 bg-navy-2">
         <div className="grid grid-cols-1 items-end gap-6 px-5 pb-10 pt-14 md:grid-cols-2 md:gap-16 md:px-14 md:pb-[72px] md:pt-24">
           <h2 id="mshape-heading" className="display text-[clamp(4rem,8.4vw,7.5rem)] text-cream">
-            The <span className="whitespace-nowrap text-gold">M-shape</span>
+            <span className="whitespace-nowrap text-gold">M-shape</span>
           </h2>
           <div className="flex flex-col gap-4 text-base leading-relaxed text-on-navy md:pb-2 md:text-[19px]">
             <p>
@@ -259,8 +257,8 @@ export default function HomePage() {
               one peak.
             </p>
             <p>
-              One of mine is the work above. The other sits in heat, sound and stillness. The
-              stillness of one feeds the other.
+              One of mine is the work above. The other sits in heat, sound and tradition. Each one
+              feeds the other.
             </p>
           </div>
         </div>
