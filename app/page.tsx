@@ -142,9 +142,9 @@ export default function HomePage() {
         />
         <div className="relative z-20 flex flex-col gap-7 px-5 pb-28 md:px-14 md:pb-16">
           <h1 className="display animate-fade-up text-[clamp(2.4rem,7vw,6.25rem)] text-cream">
-            <span className="text-gold">Travel stories</span> and
+            <span className="text-gold">Adventure stories</span> and
             <br />
-            personal reflections
+            inner reflections
           </h1>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
             <p className="max-w-[640px] text-lg leading-relaxed text-cream md:text-xl">

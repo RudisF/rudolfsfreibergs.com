@@ -19,7 +19,23 @@ export default function Footer() {
 
   return (
     <footer className="bg-sand text-[#151515]">
-      <div className="grid grid-cols-1 gap-12 px-5 pb-10 pt-14 md:grid-cols-2 md:gap-16 md:px-14 md:pt-16">
+      <div className="grid grid-cols-1 gap-12 px-5 pb-10 pt-14 md:grid-cols-3 md:gap-16 md:px-14 md:pt-16">
+        {/* Instagram */}
+        <div className="flex flex-col items-start gap-4">
+          <h2 className="display text-[32px]">Stories on Instagram</h2>
+          <p className="text-base leading-relaxed text-on-sand">
+            More adventure stories and updates, as they happen.
+          </p>
+          <a
+            href="https://www.instagram.com/rudolfs_freibergs/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-navy"
+          >
+            Follow on Instagram <span aria-hidden>→</span>
+          </a>
+        </div>
+
         {/* Links */}
         <nav
           aria-label="Footer"
@@ -53,7 +69,7 @@ export default function Footer() {
         {/* B:Engage */}
         <a
           href="https://b2b-engagement.com/"
-          className="group flex flex-col gap-3.5 self-start bg-navy p-7 text-cream md:max-w-[420px] md:justify-self-end"
+          className="group flex flex-col gap-3.5 self-start bg-navy p-7 text-cream"
         >
           <span className="text-[30px] font-black tracking-[-0.04em]">
             B<span className="text-gold">:</span>Engage
