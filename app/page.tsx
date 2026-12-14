@@ -150,8 +150,8 @@ export default function HomePage() {
             <p className="max-w-[640px] text-lg leading-relaxed text-cream md:text-xl">
               I write to turn raw internal moments into reflections where readers feel understood.
             </p>
-            <Link href="/adventures#mauritania" className="btn-gold self-start md:self-auto">
-              Start with the Sahara <span aria-hidden>→</span>
+            <Link href="/adventures" className="btn-gold self-start md:self-auto">
+              Read my notes <span aria-hidden>→</span>
             </Link>
           </div>
         </div>
