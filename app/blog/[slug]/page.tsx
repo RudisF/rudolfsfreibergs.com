@@ -93,22 +93,24 @@ export default async function PostPage({ params }: { params: { slug: string } })
       />
       <ReadingProgress />
 
-      <header className="bg-navy px-5 pb-12 pt-12 md:px-14 md:pb-16 md:pt-16">
-        <div className="mx-auto max-w-4xl">
+      <header className="bg-navy px-6 pb-9 pt-8 md:px-10 md:pb-11 md:pt-10">
+        <div className="mx-auto max-w-[42rem]">
           <Link href="/blog" className="meta text-gold transition-colors hover:text-cream">
             ← Notes
           </Link>
-          <h1 className="display mt-6 text-[clamp(2.5rem,6vw,4.5rem)] text-cream">{post.title}</h1>
-          <p className="meta mt-6 text-on-navy">
+          <h1 className="mt-5 text-[clamp(1.75rem,4.4vw,2.5rem)] font-extrabold leading-[1.12] tracking-[-0.02em] text-cream">
+            {post.title}
+          </h1>
+          <p className="mt-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-on-navy">
             <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingTime}
           </p>
         </div>
       </header>
 
-      <div className="bg-paper text-ink">
+      <div className="bg-[#F3EFE4] text-ink">
         <Container className="py-10 md:py-14">
-          <article className="mx-auto max-w-2xl">
-            <div className="prose prose-ink prose-lg prose-h2:mb-3 prose-h2:mt-12 prose-p:my-4 prose-ol:my-3 prose-ul:my-3 prose-li:my-1 prose-p:leading-relaxed prose-li:leading-relaxed prose-img:mx-auto prose-img:my-8 prose-img:block prose-img:max-h-[560px] prose-img:w-auto prose-img:max-w-full prose-img:rounded-sm [&_p:has(img)]:text-center [&_p:has(img)]:text-base [&_p:has(img)]:italic [&_p:has(img)]:text-stone [&_li>p]:my-0 [&_p:has(+ol)]:mb-2 [&_p:has(+ul)]:mb-2 [&>p:first-of-type]:text-[1.6rem] [&>p:first-of-type]:font-semibold [&>p:first-of-type]:leading-snug [&>p:first-of-type]:text-ink">
+          <article className="mx-auto max-w-[42rem]">
+            <div className="prose prose-ink prose-lg prose-h2:mb-3 prose-h2:mt-11 prose-h2:text-[1.5rem] prose-h2:font-bold prose-h2:leading-snug prose-h2:tracking-[-0.015em] prose-p:my-4 prose-ol:my-3 prose-ul:my-3 prose-li:my-1 prose-p:leading-[1.8] prose-li:leading-[1.75] prose-img:mx-auto prose-img:my-8 prose-img:block prose-img:max-h-[560px] prose-img:w-auto prose-img:max-w-full prose-img:rounded-sm [&_p:has(img)]:mb-8 [&_p:has(img)]:text-center [&_p:has(img)]:text-base [&_p:has(img)]:italic [&_p:has(img)]:text-stone [&_li>p]:my-0 [&_p:has(+ol)]:mb-2 [&_p:has(+ul)]:mb-2 [&>p:first-of-type]:text-[1.4rem] [&>p:first-of-type]:font-semibold [&>p:first-of-type]:leading-snug [&>p:first-of-type]:text-ink">
               <Content />
             </div>
 

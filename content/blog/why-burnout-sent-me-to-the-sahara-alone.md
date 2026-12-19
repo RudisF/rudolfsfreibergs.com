@@ -9,13 +9,13 @@ cover: "/images/blog/sahara-burnout-cover.jpg"
 
 If burnout came from just hard work, life would be simple.
 
-I'm in my 30s. Here I share my reflections on overcoming existential challenges and burnout, and on how I work with many opportunities at the same time. In Kopan Monastery in Nepal - I promised myself I would go external and share my insights.
+I'm in my 30s. Here I share my reflections on overcoming challenges and burnout, and on how I deal with many opportunities at the same time. In Kopan Monastery in Nepal - I promised myself I would go external and share my insights from the adventures.
 
-This blog series is about going solo, the questions you take with you, and how you integrate them into your life. It starts with the reason I went to Western Sahara.
+Mauritania blog series are about going solo, the questions you take with you about the life, and how you integrate them into your life. It starts with the reason I went to Western Sahara.
 
 ## The moment it started
 
-After three months of market entry in Zurich for a tech company, I came back to Latvia. I had to reorganize my team and hand the leadership over to executives.
+After 3 months of market entry in Switzerland for a tech company, I came back to Latvia. I had to reorganize my team and hand the leadership over to owners.
 
 I said yes to the next role too quickly. It cost me trust in my own judgement - in how I make decisions. I started to care less about the work, because it had no goal. No emotional attachment. The drive was gone.
 
@@ -38,15 +38,16 @@ My symptoms:
 
 ## The questions I asked myself
 
-To get through this burnout period, I started with a retrospective and answered simple questions:
+To get through this burnout period, I started with a retrospective and answered simple questions that has been put together through many mentors, courses and retreats:
 
 1. Where am I now?
 2. Why did this burnout come?
 3. What have I actually lost or losing here?
 4. What will change for the better?
 5. What was the previous period in my life?
-6. What am I actually afraid of?
+6. What am I actually here afraid of?
 7. What will be the new period of me?
+8. What's my deadline to sort this out? When practical tests overtake just thinking about it.
 
 So what's my new period?
 
@@ -54,7 +55,7 @@ So what's my new period?
 - Serving my own circle and people.
 - Follow my inner voice.
 - Going out with my full potential.
-- New environment.
+- Created my own new environment.
 
 Three more I still check:
 
@@ -71,6 +72,8 @@ Three more I still check:
 ## Why it sent me somewhere alone
 
 Through this solo adventure, I wanted to build confidence in the decisions and rebuild trust to others. Face the emptiness that will help me answer on these questions.
+
+I was also doing it for boys' and men's health.
 
 ![Selfie on an iron ore train in Mauritania at sunset](/images/blog/sahara-iron-ore-train.jpg)
 *On the iron ore train, Mauritania.*
@@ -92,3 +95,5 @@ Through this solo adventure, I wanted to build confidence in the decisions and r
 *Night sky over the Sahara.*
 
 *Next: Insights from Mauritania (coming soon)*
+
+More from Mauritania: [Solo across the Western Sahara](/adventures#mauritania)
