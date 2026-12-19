@@ -108,7 +108,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
       <div className="bg-paper text-ink">
         <Container className="py-10 md:py-14">
           <article className="mx-auto max-w-2xl">
-            <div className="prose prose-ink prose-lg prose-h2:mb-3 prose-h2:mt-12 prose-p:my-4 prose-ol:my-3 prose-ul:my-3 prose-li:my-1 prose-p:leading-relaxed prose-li:leading-relaxed [&_li>p]:my-0 [&_p:has(+ol)]:mb-2 [&_p:has(+ul)]:mb-2 [&>p:first-of-type]:text-[1.6rem] [&>p:first-of-type]:font-semibold [&>p:first-of-type]:leading-snug [&>p:first-of-type]:text-ink">
+            <div className="prose prose-ink prose-lg prose-h2:mb-3 prose-h2:mt-12 prose-p:my-4 prose-ol:my-3 prose-ul:my-3 prose-li:my-1 prose-p:leading-relaxed prose-li:leading-relaxed prose-img:mx-auto prose-img:my-8 prose-img:block prose-img:max-h-[560px] prose-img:w-auto prose-img:max-w-full prose-img:rounded-sm [&_p:has(img)]:text-center [&_p:has(img)]:text-base [&_p:has(img)]:italic [&_p:has(img)]:text-stone [&_li>p]:my-0 [&_p:has(+ol)]:mb-2 [&_p:has(+ul)]:mb-2 [&>p:first-of-type]:text-[1.6rem] [&>p:first-of-type]:font-semibold [&>p:first-of-type]:leading-snug [&>p:first-of-type]:text-ink">
               <Content />
             </div>
 

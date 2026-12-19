@@ -72,14 +72,23 @@ Three more I still check:
 
 Through this solo adventure, I wanted to build confidence in the decisions and rebuild trust to others. Face the emptiness that will help me answer on these questions.
 
+![Selfie on an iron ore train in Mauritania at sunset](/images/blog/sahara-iron-ore-train.jpg)
+*On the iron ore train, Mauritania.*
+
 **Why Sahara?**
 
 - For me desert is a place where something is always missing.
 - The usual comfort disappears.
 - It has danger: If you are left alone without resources and you start running, or you stop, the desert can destroy you.
 - People crossed the desert in caravans, helping each other: this is how i would build the trust.
+
+![Tea being poured into small glasses on a tray](/images/blog/sahara-tea.jpg)
+*Tea being poured, Mauritania.*
 - It has many religious patterns that could give me a new insights.
 - In the desert, people start to see the past - a mirage.
 - The desert is not endless. It ends - same as this period in my life.
+
+![Night sky over the Sahara with one light on the horizon](/images/blog/sahara-night-sky.jpg)
+*Night sky over the Sahara.*
 
 *Next: Insights from Mauritania (coming soon)*
