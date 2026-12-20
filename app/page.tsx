@@ -234,11 +234,17 @@ export default function HomePage() {
           <h2 id="work-heading" className="display text-[clamp(2.4rem,4.2vw,3.75rem)] text-cream">
             What I do <span className="whitespace-nowrap text-gold">for a living</span>
           </h2>
-          <p className="max-w-[560px] text-base leading-relaxed text-on-navy md:text-[19px]">
-            After Nepal, I started B:Engage, my own B2B go-to-market practice. I work 1:1 as a
-            fractional strategist on ABM, outbound and marketing operations, with 2-3 clients at a
-            time.
-          </p>
+          <div className="flex max-w-[560px] flex-col gap-4 text-base leading-relaxed text-on-navy md:text-[19px]">
+            <p>
+              I&apos;m a fractional CMO in B2B, practicing GTM, ABM and marketing operations. After
+              Nepal, I started B:Engage, my own practice. I work 1:1 with 2-3 clients at a time.
+            </p>
+            <p>
+              Before that, I spent 6 years at a global eCommerce agency, working with brands like
+              Puma, the MET Museum and Laderach, and hosted executive roundtables in Dubai, Zurich and
+              the Baltics.
+            </p>
+          </div>
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
             <p
               className="text-[30px] font-black leading-none tracking-[-0.02em] text-cream md:text-[34px]"

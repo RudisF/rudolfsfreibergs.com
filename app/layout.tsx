@@ -49,11 +49,23 @@ export const metadata: Metadata = {
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: "Rudolfs Freibergs",
   url: SITE_URL,
-  jobTitle: "IT & Marketing Account Manager",
+  jobTitle: "Fractional CMO, B2B",
+  description:
+    "Fractional CMO in B2B, practicing GTM, ABM and marketing operations. Writes about solo adventure travel in Mauritania, Nepal and Peru.",
+  homeLocation: { "@type": "Place", name: "Riga, Latvia" },
   worksFor: { "@type": "Organization", name: "B:Engage", url: "https://b2b-engagement.com/" },
-  knowsAbout: ["B2B marketing", "Account management", "Go-to-market strategy", "AI automation"],
+  knowsAbout: [
+    "B2B marketing",
+    "Go-to-market strategy",
+    "Account-based marketing",
+    "Marketing operations",
+    "Solo adventure travel",
+    "Mauritania travel",
+    "Sauna ceremonies",
+  ],
   sameAs: [
     "https://www.instagram.com/rudolfs_freibergs/",
     "https://www.linkedin.com/in/rudolfs-freibergs/",

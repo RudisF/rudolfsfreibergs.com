@@ -114,3 +114,43 @@
     animation: none;
   }
 }
+
+
+/* Blog post backgrounds: grain, and the night theme's light text. */
+@keyframes post-grain-shake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3px, 2px); }
+  50% { transform: translate(2px, -3px); }
+  75% { transform: translate(-2px, -2px); }
+  100% { transform: translate(3px, 1px); }
+}
+.post-grain { mix-blend-mode: soft-light; animation: post-grain-shake 0.08s steps(2) infinite; }
+@media (prefers-reduced-motion: reduce) { .post-grain { animation: none; } }
+
+.post-theme-night { color: #EDE6D6; }
+.post-theme-night .prose {
+  --tw-prose-body: #E3DCCB;
+  --tw-prose-headings: #F5EFE2;
+  --tw-prose-lead: #E3DCCB;
+  --tw-prose-links: #D9B978;
+  --tw-prose-bold: #F5EFE2;
+  --tw-prose-counters: #B9B2A2;
+  --tw-prose-bullets: #B9B2A2;
+  --tw-prose-hr: rgba(237, 230, 214, 0.18);
+  --tw-prose-quotes: #F5EFE2;
+  --tw-prose-captions: #B9B2A2;
+  --tw-prose-th-borders: rgba(237, 230, 214, 0.35);
+  --tw-prose-td-borders: rgba(237, 230, 214, 0.15);
+}
+.post-theme-night .text-ink { color: #EDE6D6; }
+.post-theme-night .text-ink\/70 { color: rgba(237, 230, 214, 0.7); }
+.post-theme-night .text-ink\/50 { color: rgba(237, 230, 214, 0.5); }
+.post-theme-night .text-stone { color: #B9B2A2; }
+.post-theme-night .text-navy { color: #D9B978; }
+.post-theme-night .bg-white\/40,
+.post-theme-night .bg-white\/50 { background-color: rgba(255, 255, 255, 0.07); }
+.post-theme-night .border-ink\/10,
+.post-theme-night .border-ink\/15,
+.post-theme-night .border-ink\/25,
+.post-theme-night .border-ink\/40 { border-color: rgba(237, 230, 214, 0.2); }
+.post-theme-night [data-post-body] > p:first-of-type { color: #F5EFE2; }
