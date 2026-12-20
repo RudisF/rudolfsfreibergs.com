@@ -16,6 +16,8 @@ export interface PostMeta {
   hero: string | null;
   related: { label: string; href: string }[];
   readingTime: string; // e.g. "5 min read"
+  /** Optional position on /blog: 1 is the lead post. Posts without it follow, newest first. */
+  order: number | null;
 }
 
 function parseFile(file: string): PostMeta {
@@ -39,6 +41,7 @@ function parseFile(file: string): PostMeta {
       ? data.related.filter((r: any) => r && r.label && r.href)
       : [],
     readingTime: typeof rt === "string" ? rt : String(rt),
+    order: typeof data.order === "number" ? data.order : null,
   };
 }
 
@@ -48,7 +51,12 @@ export function getAllPosts(): PostMeta[] {
     .readdirSync(BLOG_DIR)
     .filter((f) => /\.mdx?$/.test(f))
     .map(parseFile)
-    .sort((a, b) => +new Date(b.date) - +new Date(a.date));
+    .sort((a, b) => {
+      if (a.order !== null || b.order !== null) {
+        return (a.order ?? Infinity) - (b.order ?? Infinity);
+      }
+      return +new Date(b.date) - +new Date(a.date);
+    });
 }
 
 export function getPostBySlug(slug: string): PostMeta | null {
