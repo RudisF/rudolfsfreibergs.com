@@ -142,7 +142,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
             </div>
           </article>
           <aside className="hidden xl:block">
-            <div className="sticky top-28">
+            <div className="sticky top-20">
               <PostToc variant="sidebar" />
             </div>
           </aside>
