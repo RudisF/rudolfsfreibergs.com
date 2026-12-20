@@ -146,7 +146,7 @@ export default function PostToc({
   }
 
   return (
-    <nav aria-label="Table of contents">
+    <nav aria-label="Table of contents" className="max-h-[calc(100vh-7rem)] overflow-y-auto pr-1">
       <p className="mb-3 text-[0.95rem] font-bold text-stone">{title}</p>
       {list}
     </nav>
