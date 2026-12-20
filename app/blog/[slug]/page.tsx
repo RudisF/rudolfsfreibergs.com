@@ -75,19 +75,46 @@ export default async function PostPage({ params }: { params: { slug: string } })
   const readNext = [...all.slice(idx + 1), ...all.slice(0, idx)].slice(0, 2);
 
   const base = "https://www.rudolfsfreibergs.com";
+  const url = `${base}/blog/${post.slug}`;
+  const person = { "@type": "Person", "@id": `${base}/#person`, name: post.author, url: `${base}/#about` };
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
+    ...(post.summary ? { abstract: post.summary } : {}),
     datePublished: post.date,
-    dateModified: post.date,
-    author: { "@type": "Person", name: post.author },
-    url: `${base}/blog/${post.slug}`,
+    dateModified: post.updated,
+    author: person,
+    publisher: person,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    inLanguage: "en",
+    url,
     image: post.hero ?? post.cover ? `${base}${(post.hero ?? post.cover)!.replace(/\.webp$/, ".jpg")}` : `${base}/blog/${post.slug}/og?title=${encodeURIComponent(
       post.title
     )}&rt=${encodeURIComponent(post.readingTime)}`,
   };
+
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+      { "@type": "ListItem", position: 2, name: "Notes", item: `${base}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
+    ],
+  };
+  const faqLd = post.faqs.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
 
   return (
     <>
@@ -95,6 +122,16 @@ export default async function PostPage({ params }: { params: { slug: string } })
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      {faqLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+        />
+      ) : null}
       <ReadingProgress />
 
       <header className="relative isolate overflow-hidden bg-navy text-cream">
@@ -130,6 +167,14 @@ export default async function PostPage({ params }: { params: { slug: string } })
         <Container className="pb-10 pt-8 md:pb-14 md:pt-10">
           <div className="mx-auto max-w-[42rem] xl:grid xl:max-w-none xl:grid-cols-[minmax(0,42rem)_15rem] xl:justify-center xl:gap-16">
           <article className="mx-auto w-full max-w-[42rem] xl:col-start-1">
+            {post.summary ? (
+              <aside
+                aria-label="In short"
+                className="mb-8 rounded-r-lg border-l-4 border-gold bg-white/40 px-5 py-4 text-base leading-relaxed text-ink"
+              >
+                <strong>In short:</strong> {post.summary}
+              </aside>
+            ) : null}
             <PostToc variant="inline" />
             <div data-post-body className="prose prose-ink prose-h2:mb-3 prose-h2:mt-11 prose-h2:text-[1.35rem] prose-h2:font-bold prose-h2:leading-snug prose-h2:tracking-[-0.015em] prose-p:my-4 prose-ol:my-3 prose-ul:my-3 prose-li:my-1.5 prose-p:leading-[1.8] prose-li:leading-[1.65] prose-blockquote:my-10 prose-blockquote:border-l-4 prose-blockquote:border-gold prose-blockquote:pl-6 prose-blockquote:text-[1.25rem] prose-blockquote:font-semibold prose-blockquote:leading-snug [&_blockquote_p::before]:content-none [&_blockquote_p::after]:content-none [&_blockquote_p]:my-0 prose-h3:mb-2 prose-h3:mt-8 prose-h3:text-[1.08rem] [&_h2+h3]:!mt-3 prose-h3:font-bold prose-ul:pl-5 prose-ol:pl-5 prose-li:pl-1 [&_ul>li::marker]:text-gold [&_ol>li::marker]:font-semibold [&_ol>li::marker]:text-gold-deep prose-img:mx-auto prose-img:my-8 prose-img:block prose-img:max-h-[560px] prose-img:w-auto prose-img:max-w-full prose-img:rounded-sm [&_p:has(img)]:mb-8 [&_p:has(img)]:text-center [&_p:has(img)]:text-base [&_p:has(img)]:italic [&_p:has(img)]:text-stone [&_li>p]:my-0 [&_p:has(+ol)]:mb-2 [&_p:has(+ul)]:mb-2 [&>p:first-of-type]:text-[1.2rem] [&>p:first-of-type]:font-semibold [&>p:first-of-type]:leading-snug [&>p:first-of-type]:text-ink">
               <Content />

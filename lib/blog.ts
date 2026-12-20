@@ -20,6 +20,32 @@ export interface PostMeta {
   readingTime: string; // e.g. "5 min read"
   /** Optional position on /blog: 1 is the lead post. Posts without it follow, newest first. */
   order: number | null;
+  /** Last content update, ISO. Falls back to date. */
+  updated: string;
+  /** 2-3 sentence direct answer shown at the top of the post. */
+  summary: string | null;
+  /** Question/answer pairs parsed from the post's FAQ section. */
+  faqs: { q: string; a: string }[];
+}
+
+function plain(md: string) {
+  return md
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*_`]/g, "")
+    .trim();
+}
+
+function parseFaqs(content: string) {
+  const start = content.search(/^## .*FAQ/m);
+  if (start < 0) return [];
+  const rest = content.slice(start);
+  const next = rest.slice(3).search(/^## /m);
+  const section = next < 0 ? rest : rest.slice(0, next + 3);
+  const out: { q: string; a: string }[] = [];
+  const re = /^\*\*(.+?)\*\*\\?\s*\n(.+)$/gm;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(section))) out.push({ q: plain(m[1]), a: plain(m[2]) });
+  return out;
 }
 
 function parseFile(file: string): PostMeta {
@@ -45,6 +71,9 @@ function parseFile(file: string): PostMeta {
       : [],
     readingTime: typeof rt === "string" ? rt : String(rt),
     order: typeof data.order === "number" ? data.order : null,
+    updated: data.updated ? new Date(data.updated).toISOString() : dateValue.toISOString(),
+    summary: typeof data.summary === "string" ? data.summary : null,
+    faqs: parseFaqs(content),
   };
 }
 
