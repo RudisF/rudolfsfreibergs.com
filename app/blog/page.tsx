@@ -77,8 +77,8 @@ export default function BlogIndex({ searchParams }: { searchParams: { page?: str
 
   return (
     <>
-      <section className="bg-navy px-5 pb-11 pt-14 md:px-14 md:pt-16">
-        <h1 className="display text-[clamp(4rem,11.8vw,10.5rem)] text-cream">Notes</h1>
+      <section className="bg-navy px-5 pb-6 pt-8 md:px-14 md:pb-8 md:pt-10">
+        <h1 className="display text-[clamp(2rem,5vw,4.5rem)] text-cream">Notes</h1>
       </section>
 
       {lead ? (
