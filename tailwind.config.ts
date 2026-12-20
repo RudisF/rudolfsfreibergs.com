@@ -41,7 +41,7 @@ const config: Config = {
       typography: {
         ink: {
           css: {
-            "--tw-prose-body": "#1c1c1f",
+            "--tw-prose-body": "#2a2a2e",
             "--tw-prose-headings": "#050917",
             "--tw-prose-lead": "#2A2A26",
             "--tw-prose-links": "#5A3F14",
