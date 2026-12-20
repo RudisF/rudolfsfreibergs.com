@@ -9,7 +9,7 @@ interface Photo {
 // Two portrait photos side by side at their natural 3:4 ratio, wider than the text column.
 export default function PhotoPair({ left, right }: { left: Photo; right: Photo }) {
   return (
-    <div className="not-prose my-10 grid grid-cols-2 gap-3 md:my-12 md:gap-4 lg:-mx-24 xl:-ml-32 xl:mr-0">
+    <div className="not-prose my-10 grid grid-cols-2 gap-3 md:my-12 md:gap-4">
       {[left, right].map((p) => (
         <figure key={p.src}>
           <BlogImage

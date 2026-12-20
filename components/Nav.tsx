@@ -86,10 +86,10 @@ export default function Nav() {
   return (
     <>
       <header className={`${position} z-40 transition-colors duration-300 ${surface}`}>
-        <div className="flex h-[72px] items-center justify-between px-5 md:h-[88px] md:px-14">
+        <div className="flex h-14 items-center justify-between px-5 md:h-[60px] md:px-14">
           <Link
             href="/"
-            className="text-lg font-black uppercase tracking-[-0.03em] text-cream transition-colors hover:text-gold md:text-xl"
+            className="text-base font-black uppercase tracking-[-0.03em] text-cream transition-colors hover:text-gold md:text-lg"
           >
             Rudolfs Freibergs
           </Link>
@@ -102,7 +102,7 @@ export default function Nav() {
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`border-b-2 py-1.5 text-sm font-semibold uppercase tracking-[0.08em] transition-colors ${
+                  className={`border-b-2 py-1 text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${
                     active
                       ? "border-gold text-gold"
                       : "border-transparent text-cream hover:text-gold"
@@ -115,7 +115,7 @@ export default function Nav() {
             <Link
               href="/contact"
               aria-current={pathname === "/contact" ? "page" : undefined}
-              className={`inline-flex min-h-[44px] items-center border px-5 text-sm font-semibold uppercase tracking-[0.08em] transition-colors ${
+              className={`inline-flex min-h-[36px] items-center border px-4 text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${
                 pathname === "/contact"
                   ? "border-gold bg-gold text-navy"
                   : "border-cream/55 text-cream hover:border-gold hover:text-gold"
@@ -144,7 +144,7 @@ export default function Nav() {
         aria-hidden={!menuOpen}
       >
         <div className="flex h-full flex-col px-5 pb-10">
-          <div className="flex h-[72px] items-center justify-between">
+          <div className="flex h-14 items-center justify-between">
             <Link href="/" className="text-lg font-black uppercase tracking-[-0.03em] text-cream">
               Rudolfs Freibergs
             </Link>

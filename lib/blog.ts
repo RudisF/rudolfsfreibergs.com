@@ -14,8 +14,12 @@ export interface PostMeta {
   author: string;
   cover: string | null;
   hero: string | null;
+  /** CSS object-position for the banner, e.g. "50% 0%". Default keeps the old framing. */
+  heroPosition: string | null;
   related: { label: string; href: string }[];
   readingTime: string; // e.g. "5 min read"
+  /** Optional position on /blog: 1 is the lead post. Posts without it follow, newest first. */
+  order: number | null;
 }
 
 function parseFile(file: string): PostMeta {
@@ -35,10 +39,12 @@ function parseFile(file: string): PostMeta {
     author: data.author ?? "Rudolfs Freibergs",
     cover: data.cover ?? null,
     hero: data.hero ?? null,
+    heroPosition: typeof data.heroPosition === "string" ? data.heroPosition : null,
     related: Array.isArray(data.related)
       ? data.related.filter((r: any) => r && r.label && r.href)
       : [],
     readingTime: typeof rt === "string" ? rt : String(rt),
+    order: typeof data.order === "number" ? data.order : null,
   };
 }
 
@@ -48,7 +54,12 @@ export function getAllPosts(): PostMeta[] {
     .readdirSync(BLOG_DIR)
     .filter((f) => /\.mdx?$/.test(f))
     .map(parseFile)
-    .sort((a, b) => +new Date(b.date) - +new Date(a.date));
+    .sort((a, b) => {
+      if (a.order !== null || b.order !== null) {
+        return (a.order ?? Infinity) - (b.order ?? Infinity);
+      }
+      return +new Date(b.date) - +new Date(a.date);
+    });
 }
 
 export function getPostBySlug(slug: string): PostMeta | null {
