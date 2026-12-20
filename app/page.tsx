@@ -148,9 +148,10 @@ export default function HomePage() {
           </h1>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
             <p className="max-w-[640px] text-lg leading-relaxed text-cream md:text-xl">
-              I write to turn raw internal moments into reflections where readers feel understood.
+              I&apos;m Rudolfs. I find tools and meaningful experiences, try them on myself and keep
+              what works. These are my notes.
             </p>
-            <Link href="/adventures" className="btn-gold self-start md:self-auto">
+            <Link href="/blog" className="btn-gold self-start md:self-auto">
               Read my notes <span aria-hidden>→</span>
             </Link>
           </div>
@@ -179,14 +180,24 @@ export default function HomePage() {
           </h2>
           <div className="flex max-w-[600px] flex-col gap-5 text-base leading-relaxed text-on-sand md:text-lg">
             <p>
-              My days run on the high-demand rhythm of enterprise IT and B2B marketing, on the world
-              stage.
+              I&apos;m Rudolfs, from Latvia. For years I&apos;ve worked in marketing and tech. I treat
+              my own life as a journey where the main goal is to follow my inner voice and be happy.
+              Along the way I find tools and meaningful experiences, try them on myself and keep what
+              works.
             </p>
-            <p>
-              To stay whole, I balance that intensity with solo adventures that help me fix my
-              trajectory. They are my strongest tool for exploring my inner self and aligning with
-              the world and my values.
-            </p>
+            <ul className="flex list-none flex-col gap-2 p-0">
+              <li>
+                <strong>Peru:</strong> my initiation into manhood, and overcoming a great loss.
+              </li>
+              <li>
+                <strong>Mauritania:</strong> my first real burnout. I went alone to trust my own
+                decisions again and fix the direction of my life.
+              </li>
+              <li>
+                <strong>Nepal:</strong> friendship, what Buddhism teaches us, and deeper knowledge of
+                meditation and sound therapy.
+              </li>
+            </ul>
             <p>
               Sitting in meditation at Kopan Monastery in Nepal, I decided to bring these stories
               and notes into public view.
@@ -224,8 +235,9 @@ export default function HomePage() {
             What I do <span className="whitespace-nowrap text-gold">for a living</span>
           </h2>
           <p className="max-w-[560px] text-base leading-relaxed text-on-navy md:text-[19px]">
-            After Nepal, I started my own B2B marketing consultancy, working as a fractional GTM
-            lead and CMO for companies that come to me through referrals.
+            After Nepal, I started B:Engage, my own B2B go-to-market practice. I work 1:1 as a
+            fractional strategist on ABM, outbound and marketing operations, with 2-3 clients at a
+            time. One result: outbound-sourced leads grew from 1M to 2.5M EUR in one year.
           </p>
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
             <p
