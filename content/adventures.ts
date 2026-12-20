@@ -25,8 +25,8 @@ export const adventures: Adventure[] = [
     slug: "nepal",
     title: ["Two months in", "Nepal"],
     paragraphs: [
-      "I spent two months in Nepal studying sound vibrations and meditation.",
-      "The rest of the trip was for friendship: a close friend from Sacramento and I headed into the Himalayas for the hardest trek of our lives. The Three Passes loop: Kongma La, Cho La, Renjo La. 160 km. The cost of keeping still, paid in altitude.",
+      "Friendship, what Buddhism teaches us, and deeper knowledge of meditation and sound therapy.",
+      "I spent two months in Nepal studying sound vibrations and meditation. The rest of the trip was for friendship: a close friend from Sacramento and I headed into the Himalayas for the hardest trek of our lives. The Three Passes loop: Kongma La, Cho La, Renjo La. 160 km.",
     ],
     mosaic: "wide-top",
     photos: [
@@ -47,8 +47,8 @@ export const adventures: Adventure[] = [
     slug: "mauritania",
     title: ["Solo across", "the western Sahara"],
     paragraphs: [
-      "Burning with fever, a cigar between my teeth, I sat alone on the edge of an iron ore train, moving through hundreds of kilometers of nothing.",
-      "Once a year, I go somewhere that strips away my credentials, my context, my certainties.",
+      "My first real burnout. I went alone to trust my own decisions again and fix the direction of my life.",
+      "Burning with fever, I lit a cigar on top of an iron ore train and watched hundreds of kilometres of nothing go by.",
     ],
     mosaic: "tall-left",
     photos: [
@@ -77,7 +77,8 @@ export const adventures: Adventure[] = [
     slug: "peru",
     title: ["Half a year in", "Peru"],
     paragraphs: [
-      "Six months in Peru. Three expeditions deep into the Amazon: trekking under canopy that swallows the light, sleeping in outposts, fishing for piranhas off the side of a boat.",
+      "My initiation into manhood, and overcoming a great loss.",
+      "Six months in Peru. Three trips deep into the Amazon: trekking under canopy that swallows the light, sleeping in outposts, fishing for piranhas off the side of a boat.",
       "This trip is what led me to study with the Foundation for Shamanic Studies.",
     ],
     mosaic: "wide-top",
