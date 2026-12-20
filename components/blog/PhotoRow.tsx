@@ -1,0 +1,133 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+
+export type PhotoItem = {
+  src: string;
+  alt: string;
+  /** Set for videos: the poster image shown before play. */
+  poster?: string;
+  video?: boolean;
+};
+
+/**
+ * Several photos or videos in one row.
+ * Desktop: side by side in a grid. Phones: a swipeable strip.
+ * Click a photo to open it full screen; click again, press Esc or ✕ to close.
+ * Arrow keys move between photos while open.
+ */
+export default function PhotoRow({ items }: { items: PhotoItem[] }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const photos = items.map((it, i) => ({ ...it, i })).filter((it) => !it.video);
+
+  const close = useCallback(() => setOpen(null), []);
+  const step = useCallback(
+    (dir: 1 | -1) => {
+      if (open === null) return;
+      const pos = photos.findIndex((p) => p.i === open);
+      const next = photos[(pos + dir + photos.length) % photos.length];
+      setOpen(next.i);
+    },
+    [open, photos]
+  );
+
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, close, step]);
+
+  const cols = items.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
+
+  return (
+    <div className="not-prose my-8">
+      <div
+        className={`-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0 ${cols}`}
+      >
+        {items.map((it, i) => (
+          <div
+            key={it.src}
+            className="relative w-[78%] shrink-0 snap-center overflow-hidden rounded-lg bg-navy/10 md:w-auto"
+          >
+            {it.video ? (
+              <video
+                src={it.src}
+                poster={it.poster}
+                controls
+                playsInline
+                preload="none"
+                aria-label={it.alt}
+                className="aspect-[3/4] h-full w-full object-cover"
+              />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={it.src}
+                alt={it.alt}
+                loading="lazy"
+                onClick={() => setOpen(i)}
+                className="aspect-[3/4] h-full w-full cursor-zoom-in object-cover transition-transform duration-500 hover:scale-[1.02]"
+              />
+            )}
+          </div>
+        ))}
+      </div>
+      {items.length > 1 && (
+        <p className="mt-2 text-center text-xs text-ink/50 md:hidden">Swipe for more</p>
+      )}
+
+      {open !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Expanded photo"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          onClick={close}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={items[open].src}
+            alt={items[open].alt}
+            className="max-h-[90vh] max-w-full rounded-lg object-contain shadow-2xl"
+          />
+          {photos.length > 1 && (
+            <>
+              <button
+                aria-label="Previous photo"
+                className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  step(-1);
+                }}
+              >
+                ‹
+              </button>
+              <button
+                aria-label="Next photo"
+                className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  step(1);
+                }}
+              >
+                ›
+              </button>
+            </>
+          )}
+          <button
+            aria-label="Close"
+            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+            onClick={close}
+          >
+            ✕
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

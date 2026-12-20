@@ -52,14 +52,12 @@ export default function Panorama({ src, alt, caption, yaw = 0 }: PanoramaProps) 
 
   return (
     <figure className="not-prose my-8">
-      <div
-        ref={ref}
-        role="img"
-        aria-label={alt}
-        className="h-[320px] w-full overflow-hidden rounded-lg bg-navy md:h-[420px]"
-      />
+      {/* pannellum sets its own container to height:100%, so the fixed height lives on a wrapper */}
+      <div className="h-[320px] w-full overflow-hidden rounded-lg bg-navy md:h-[420px]">
+        <div ref={ref} role="img" aria-label={alt} className="h-full w-full" />
+      </div>
       <figcaption className="meta mt-2 text-stone">
-        {caption ? `${caption} · ` : ""}Drag to look around
+        {caption ? `${caption} - ` : ""}drag to look around
       </figcaption>
     </figure>
   );
