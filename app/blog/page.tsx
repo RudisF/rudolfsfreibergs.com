@@ -12,18 +12,6 @@ export const metadata: Metadata = {
 
 const PAGE_SIZE = 7;
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
-function metaLine(post: PostMeta) {
-  return [formatDate(post.date), post.readingTime].join(" · ");
-}
-
 function Feature({ post }: { post: PostMeta }) {
   return (
     <Link
@@ -43,7 +31,6 @@ function Feature({ post }: { post: PostMeta }) {
         ) : null}
       </div>
       <div className="flex flex-col justify-center gap-6 bg-navy-2 px-5 py-14 md:px-14">
-        <p className="meta text-gold">{metaLine(post)}</p>
         <h2 className="display text-[clamp(2.5rem,4.4vw,4rem)] transition-colors group-hover:text-gold">
           {post.title}
         </h2>
@@ -71,7 +58,6 @@ function Card({ post }: { post: PostMeta }) {
         ) : null}
       </div>
       <div className="flex flex-col gap-3 px-6 py-6">
-        <p className="meta text-gold">{metaLine(post)}</p>
         <h2 className="text-[22px] font-extrabold leading-tight tracking-[-0.02em] transition-colors group-hover:text-gold">
           {post.title}
         </h2>
