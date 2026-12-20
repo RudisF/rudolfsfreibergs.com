@@ -6,7 +6,6 @@ import Container from "@/components/ui/Container";
 import ReadingProgress from "@/components/blog/ReadingProgress";
 import ShareRow from "@/components/blog/ShareRow";
 import PostToc from "@/components/blog/PostToc";
-import RelatedLinks from "@/components/blog/RelatedLinks";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 
 export function generateStaticParams() {
@@ -136,7 +135,6 @@ export default async function PostPage({ params }: { params: { slug: string } })
               <Content />
             </div>
 
-            <RelatedLinks links={post.related} />
 
             <div className="mt-12 border-t border-ink/15 pt-6">
               <ShareRow title={post.title} />
