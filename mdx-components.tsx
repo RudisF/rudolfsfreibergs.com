@@ -5,6 +5,7 @@ import PhotoRow from "@/components/blog/PhotoRow";
 import BlogVideo from "@/components/blog/BlogVideo";
 import Figure from "@/components/blog/Figure";
 import PhotoPair from "@/components/blog/PhotoPair";
+import Media from "@/components/blog/Media";
 
 // Required by @next/mdx in the App Router.
 export function useMDXComponents(components: MDXComponents): MDXComponents {
@@ -15,6 +16,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     BlogVideo,
     Figure,
     PhotoPair,
+    Media,
     img: ({ src, alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
       <BlogImage src={src ?? ""} alt={alt ?? ""} loading="lazy" className="mx-auto max-h-[640px] w-auto rounded-lg" {...props} />
     ),

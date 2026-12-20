@@ -128,10 +128,10 @@ export default async function PostPage({ params }: { params: { slug: string } })
 
       <div className="bg-[#F3EFE4] text-ink">
         <Container className="pb-10 pt-8 md:pb-14 md:pt-10">
-          <div className="mx-auto max-w-[42rem] xl:grid xl:max-w-none xl:grid-cols-[minmax(0,42rem)_15rem] xl:justify-center xl:gap-14">
-          <article className="mx-auto w-full max-w-[42rem]">
+          <div className="mx-auto max-w-[42rem] xl:grid xl:max-w-none xl:grid-cols-[14rem_minmax(0,42rem)_14rem] xl:justify-center xl:gap-10">
+          <article className="mx-auto w-full max-w-[42rem] xl:col-start-2">
             <PostToc variant="inline" />
-            <div data-post-body className="prose prose-ink prose-lg prose-h2:mb-3 prose-h2:mt-11 prose-h2:text-[1.5rem] prose-h2:font-bold prose-h2:leading-snug prose-h2:tracking-[-0.015em] prose-p:my-4 prose-ol:my-3 prose-ul:my-3 prose-li:my-1.5 prose-p:leading-[1.8] prose-li:leading-[1.65] prose-blockquote:my-10 prose-blockquote:border-l-4 prose-blockquote:border-gold prose-blockquote:pl-6 prose-blockquote:text-[1.45rem] prose-blockquote:font-semibold prose-blockquote:leading-snug [&_blockquote_p::before]:content-none [&_blockquote_p::after]:content-none [&_blockquote_p]:my-0 prose-h3:mb-2 prose-h3:mt-8 prose-h3:text-[1.15rem] prose-h3:font-bold prose-ul:pl-5 prose-ol:pl-5 prose-li:pl-1 [&_ul>li::marker]:text-gold [&_ol>li::marker]:font-semibold [&_ol>li::marker]:text-gold-deep prose-img:mx-auto prose-img:my-8 prose-img:block prose-img:max-h-[560px] prose-img:w-auto prose-img:max-w-full prose-img:rounded-sm [&_p:has(img)]:mb-8 [&_p:has(img)]:text-center [&_p:has(img)]:text-base [&_p:has(img)]:italic [&_p:has(img)]:text-stone [&_li>p]:my-0 [&_p:has(+ol)]:mb-2 [&_p:has(+ul)]:mb-2 [&>p:first-of-type]:text-[1.4rem] [&>p:first-of-type]:font-semibold [&>p:first-of-type]:leading-snug [&>p:first-of-type]:text-ink">
+            <div data-post-body className="prose prose-ink prose-lg prose-h2:mb-3 md:prose-h2:clear-both xl:prose-h2:clear-none md:prose-h3:clear-both xl:prose-h3:clear-none prose-h2:mt-11 prose-h2:text-[1.5rem] prose-h2:font-bold prose-h2:leading-snug prose-h2:tracking-[-0.015em] prose-p:my-4 prose-ol:my-3 prose-ul:my-3 prose-li:my-1.5 prose-p:leading-[1.8] prose-li:leading-[1.65] prose-blockquote:my-10 prose-blockquote:border-l-4 prose-blockquote:border-gold prose-blockquote:pl-6 prose-blockquote:text-[1.45rem] prose-blockquote:font-semibold prose-blockquote:leading-snug [&_blockquote_p::before]:content-none [&_blockquote_p::after]:content-none [&_blockquote_p]:my-0 prose-h3:mb-2 prose-h3:mt-8 prose-h3:text-[1.15rem] prose-h3:font-bold prose-ul:pl-5 prose-ol:pl-5 prose-li:pl-1 [&_ul>li::marker]:text-gold [&_ol>li::marker]:font-semibold [&_ol>li::marker]:text-gold-deep prose-img:mx-auto prose-img:my-8 prose-img:block prose-img:max-h-[560px] prose-img:w-auto prose-img:max-w-full prose-img:rounded-sm [&_p:has(img)]:mb-8 [&_p:has(img)]:text-center [&_p:has(img)]:text-base [&_p:has(img)]:italic [&_p:has(img)]:text-stone [&_li>p]:my-0 [&_p:has(+ol)]:mb-2 [&_p:has(+ul)]:mb-2 [&>p:first-of-type]:text-[1.4rem] [&>p:first-of-type]:font-semibold [&>p:first-of-type]:leading-snug [&>p:first-of-type]:text-ink">
               <Content />
             </div>
 
@@ -141,7 +141,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
               <ShareRow title={post.title} />
             </div>
           </article>
-          <aside className="hidden xl:block">
+          <aside className="hidden xl:col-start-3 xl:block">
             <div className="sticky top-20">
               <PostToc variant="sidebar" />
             </div>

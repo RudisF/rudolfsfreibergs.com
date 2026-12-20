@@ -51,7 +51,7 @@ export default function Panorama({ src, alt, caption, yaw = 0 }: PanoramaProps) 
   }, [src, yaw]);
 
   return (
-    <figure className="not-prose my-8">
+    <figure className="not-prose my-8 clear-both xl:clear-none xl:-ml-[16.5rem]">
       {/* pannellum sets its own container to height:100%, so the fixed height lives on a wrapper */}
       <div className="h-[320px] w-full overflow-hidden rounded-lg bg-navy md:h-[420px]">
         <div ref={ref} role="img" aria-label={alt} className="h-full w-full" />
