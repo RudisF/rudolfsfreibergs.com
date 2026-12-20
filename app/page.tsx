@@ -237,7 +237,7 @@ export default function HomePage() {
           <p className="max-w-[560px] text-base leading-relaxed text-on-navy md:text-[19px]">
             After Nepal, I started B:Engage, my own B2B go-to-market practice. I work 1:1 as a
             fractional strategist on ABM, outbound and marketing operations, with 2-3 clients at a
-            time. One result: outbound-sourced leads grew from 1M to 2.5M EUR in one year.
+            time.
           </p>
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
             <p
@@ -264,6 +264,10 @@ export default function HomePage() {
             <span className="whitespace-nowrap text-gold">M-shape</span>
           </h2>
           <div className="flex flex-col gap-4 text-base leading-relaxed text-on-navy md:pb-2 md:text-[19px]">
+            <p>
+              M-shape is my philosophy. We live with too much information and too many
+              opportunities, so I chose to build my life M-shaped.
+            </p>
             <p>
               The T-shaped professional has one deep area of expertise. The M-shape has more than
               one peak.
@@ -315,12 +319,12 @@ export default function HomePage() {
             id="travel-heading"
             className="display text-[clamp(2.75rem,5.3vw,4.75rem)] text-cream"
           >
-            Places that <span className="text-gold">don&apos;t care</span> about you
+            Solo, <span className="text-gold">once a year</span>
           </h2>
           <p className="text-base leading-relaxed text-cream md:text-[19px]">
-            Once a year I leave the context behind. Wandering through places that don&apos;t care
-            about you is one of the reliable ways to build conviction in the choices you make when
-            you come home.
+            Once a year I travel solo to fix the direction of my life. Alone, every decision is
+            mine: where to sleep, who to trust, when to keep going. There is nobody to hand the
+            decision to. That&apos;s how I learn to trust my own judgement again.
           </p>
           <Link href="/adventures" className="btn-gold self-start">
             See the adventures <span aria-hidden>→</span>
