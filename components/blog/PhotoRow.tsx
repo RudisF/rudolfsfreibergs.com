@@ -8,11 +8,14 @@ export type PhotoItem = {
   /** Set for videos: the poster image shown before play. */
   poster?: string;
   video?: boolean;
+  /** Width / height of the file. Each photo keeps its own shape, nothing is cropped. */
+  ratio?: number;
 };
 
 /**
  * Several photos or videos in one row.
- * Desktop: side by side in a grid. Phones: a swipeable strip.
+ * Desktop: one justified row, every photo at its natural shape and the same height.
+ * Phones: a swipeable strip, same height, natural shape. Nothing is cropped.
  * Click a photo to open it full screen; click again, press Esc or ✕ to close.
  * Arrow keys move between photos while open.
  */
@@ -42,40 +45,40 @@ export default function PhotoRow({ items }: { items: PhotoItem[] }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [open, close, step]);
 
-  const cols = items.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
-
   return (
     <div className="not-prose my-8">
-      <div
-        className={`-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0 ${cols}`}
-      >
-        {items.map((it, i) => (
-          <div
-            key={it.src}
-            className="relative w-[78%] shrink-0 snap-center overflow-hidden rounded-lg bg-navy/10 md:w-auto"
-          >
-            {it.video ? (
-              <video
-                src={it.src}
-                poster={it.poster}
-                controls
-                playsInline
-                preload="none"
-                aria-label={it.alt}
-                className="aspect-[3/4] h-full w-full object-cover"
-              />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={it.src}
-                alt={it.alt}
-                loading="lazy"
-                onClick={() => setOpen(i)}
-                className="aspect-[3/4] h-full w-full cursor-zoom-in object-cover transition-transform duration-500 hover:scale-[1.02]"
-              />
-            )}
-          </div>
-        ))}
+      <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:overflow-visible md:px-0 md:pb-0 lg:-mx-16">
+        {items.map((it, i) => {
+          const r = it.ratio ?? 0.75;
+          return (
+            <div
+              key={it.src}
+              className="h-[420px] flex-none snap-center overflow-hidden rounded-sm bg-navy/10 md:h-auto md:[flex:var(--r)_var(--r)_0%]"
+              style={{ aspectRatio: String(r), ["--r" as string]: r } as React.CSSProperties}
+            >
+              {it.video ? (
+                <video
+                  src={it.src}
+                  poster={it.poster}
+                  controls
+                  playsInline
+                  preload="none"
+                  aria-label={it.alt}
+                  className="block h-full w-full object-contain"
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={it.src}
+                  alt={it.alt}
+                  loading="lazy"
+                  onClick={() => setOpen(i)}
+                  className="block h-full w-full cursor-zoom-in object-contain"
+                />
+              )}
+            </div>
+          );
+        })}
       </div>
       {items.length > 1 && (
         <p className="mt-2 text-center text-xs text-ink/50 md:hidden">Swipe for more</p>
