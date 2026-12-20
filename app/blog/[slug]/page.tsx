@@ -99,22 +99,22 @@ export default async function PostPage({ params }: { params: { slug: string } })
           <img
             src={post.hero}
             alt=""
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_50%]"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_28%]"
           />
         ) : null}
         <div
-          className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/80 via-navy/25 to-transparent"
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/80 via-navy/30 to-transparent"
           aria-hidden
         />
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
-          <div className="mx-auto flex min-h-[250px] max-w-[42rem] flex-col justify-end pb-8 pt-10 md:min-h-[290px] md:pb-10">
+          <div className="mx-auto flex min-h-[300px] max-w-[1040px] flex-col justify-start pb-8 pt-9 md:min-h-[340px] md:pt-10">
             <Link href="/blog" className="meta text-cream/80 transition-colors hover:text-gold">
               ← Notes
             </Link>
-            <h1 className="mt-4 text-[clamp(1.8rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-cream [text-shadow:0_1px_18px_rgba(5,9,23,0.55)]">
+            <h1 className="mt-3 text-[clamp(1.7rem,3.6vw,2.6rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-cream [text-shadow:0_1px_18px_rgba(5,9,23,0.6)]">
               {post.title}
             </h1>
-            <p className="mt-3 text-sm font-semibold text-on-navy">
+            <p className="mt-2 text-sm font-semibold text-cream/80">
               <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingTime}
             </p>
           </div>
