@@ -47,7 +47,7 @@ export default function PhotoRow({ items }: { items: PhotoItem[] }) {
 
   return (
     <div className="not-prose my-8 clear-both xl:clear-none">
-      <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:overflow-visible md:px-0 md:pb-0 xl:-ml-[16.5rem]">
+      <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:overflow-visible md:px-0 md:pb-0">
         {items.map((it, i) => {
           const r = it.ratio ?? 0.75;
           return (
