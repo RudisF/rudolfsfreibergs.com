@@ -19,7 +19,7 @@ export type PhotoItem = {
  * Click a photo to open it full screen; click again, press Esc or ✕ to close.
  * Arrow keys move between photos while open.
  */
-export default function PhotoRow({ items }: { items: PhotoItem[] }) {
+export default function PhotoRow({ items, caption }: { items: PhotoItem[]; caption?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const photos = items.map((it, i) => ({ ...it, i })).filter((it) => !it.video);
 
@@ -80,6 +80,7 @@ export default function PhotoRow({ items }: { items: PhotoItem[] }) {
           );
         })}
       </div>
+      {caption ? <p className="mt-2.5 text-[0.92rem] italic leading-snug text-stone">{caption}</p> : null}
       {items.length > 1 && (
         <p className="mt-2 text-center text-xs text-ink/50 md:hidden">Swipe for more</p>
       )}

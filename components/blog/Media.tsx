@@ -62,7 +62,7 @@ export default function Media({
           {inner}
         </div>
       )}
-      {caption ? <figcaption className="mt-2 text-sm text-stone">{caption}</figcaption> : null}
+      {caption ? <figcaption className="mt-2.5 text-[0.92rem] italic leading-snug text-stone">{caption}</figcaption> : null}
     </figure>
   );
 }

@@ -29,24 +29,6 @@ function scan(root: HTMLElement): Item[] {
     h.id = id;
     h.style.scrollMarginTop = `${OFFSET - 10}px`;
     items.push({ id, text: h.textContent || "", level: 1 });
-
-    // A numbered list of questions that follows this heading becomes sub-items.
-    let el = h.nextElementSibling;
-    while (el && el.tagName !== "H2") {
-      if (el.tagName === "OL") {
-        const lis = Array.from(el.querySelectorAll<HTMLElement>(":scope > li"));
-        if (lis.length >= 3 && lis.every((li) => (li.textContent || "").includes("?"))) {
-          lis.forEach((li, i) => {
-            const qid = `${id}-q${i + 1}`;
-            li.id = qid;
-            li.style.scrollMarginTop = `${OFFSET}px`;
-            const t = (li.textContent || "").trim();
-            items.push({ id: qid, text: t.slice(0, t.indexOf("?") + 1), level: 2, parent: id });
-          });
-        }
-      }
-      el = el.nextElementSibling;
-    }
   });
   return items;
 }
@@ -164,7 +146,7 @@ export default function PostToc({
   }
 
   return (
-    <nav aria-label="Table of contents">
+    <nav aria-label="Table of contents" className="max-h-[calc(100vh-7rem)] overflow-y-auto pr-1">
       <p className="mb-3 text-[0.95rem] font-bold text-stone">{title}</p>
       {list}
     </nav>
