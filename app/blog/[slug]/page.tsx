@@ -127,13 +127,12 @@ export default async function PostPage({ params }: { params: { slug: string } })
         <Container className="pb-10 pt-8 md:pb-14 md:pt-10">
           <div className="mx-auto max-w-[42rem] xl:grid xl:max-w-none xl:grid-cols-[minmax(0,42rem)_15rem] xl:justify-center xl:gap-14">
           <article className="mx-auto w-full max-w-[42rem]">
-            <div className="mb-4 xl:hidden">
-              <RelatedLinks links={post.related} />
-            </div>
             <PostToc variant="inline" />
-            <div data-post-body className="prose prose-ink prose-lg prose-h2:mb-3 prose-h2:mt-11 prose-h2:text-[1.5rem] prose-h2:font-bold prose-h2:leading-snug prose-h2:tracking-[-0.015em] prose-p:my-4 prose-ol:my-3 prose-ul:my-3 prose-li:my-1 prose-p:leading-[1.8] prose-li:leading-[1.75] prose-blockquote:my-10 prose-blockquote:border-l-4 prose-blockquote:border-gold prose-blockquote:pl-6 prose-blockquote:text-[1.45rem] prose-blockquote:font-semibold prose-blockquote:leading-snug [&_blockquote_p::before]:content-none [&_blockquote_p::after]:content-none [&_blockquote_p]:my-0 sm:[&_ol]:columns-2 sm:[&_ol]:gap-x-10 [&_ol>li]:break-inside-avoid prose-img:mx-auto prose-img:my-8 prose-img:block prose-img:max-h-[560px] prose-img:w-auto prose-img:max-w-full prose-img:rounded-sm [&_p:has(img)]:mb-8 [&_p:has(img)]:text-center [&_p:has(img)]:text-base [&_p:has(img)]:italic [&_p:has(img)]:text-stone [&_li>p]:my-0 [&_p:has(+ol)]:mb-2 [&_p:has(+ul)]:mb-2 [&>p:first-of-type]:text-[1.4rem] [&>p:first-of-type]:font-semibold [&>p:first-of-type]:leading-snug [&>p:first-of-type]:text-ink">
+            <div data-post-body className="prose prose-ink prose-lg prose-h2:mb-3 prose-h2:mt-11 prose-h2:text-[1.5rem] prose-h2:font-bold prose-h2:leading-snug prose-h2:tracking-[-0.015em] prose-p:my-4 prose-ol:my-3 prose-ul:my-3 prose-li:my-1.5 prose-p:leading-[1.8] prose-li:leading-[1.65] prose-blockquote:my-10 prose-blockquote:border-l-4 prose-blockquote:border-gold prose-blockquote:pl-6 prose-blockquote:text-[1.45rem] prose-blockquote:font-semibold prose-blockquote:leading-snug [&_blockquote_p::before]:content-none [&_blockquote_p::after]:content-none [&_blockquote_p]:my-0 prose-h3:mb-2 prose-h3:mt-8 prose-h3:text-[1.15rem] prose-h3:font-bold prose-ul:pl-5 prose-ol:pl-5 prose-li:pl-1 [&_ul>li::marker]:text-gold [&_ol>li::marker]:font-semibold [&_ol>li::marker]:text-gold-deep prose-img:mx-auto prose-img:my-8 prose-img:block prose-img:max-h-[560px] prose-img:w-auto prose-img:max-w-full prose-img:rounded-sm [&_p:has(img)]:mb-8 [&_p:has(img)]:text-center [&_p:has(img)]:text-base [&_p:has(img)]:italic [&_p:has(img)]:text-stone [&_li>p]:my-0 [&_p:has(+ol)]:mb-2 [&_p:has(+ul)]:mb-2 [&>p:first-of-type]:text-[1.4rem] [&>p:first-of-type]:font-semibold [&>p:first-of-type]:leading-snug [&>p:first-of-type]:text-ink">
               <Content />
             </div>
+
+            <RelatedLinks links={post.related} />
 
             <div className="mt-12 border-t border-ink/15 pt-6">
               <ShareRow title={post.title} />
@@ -141,9 +140,6 @@ export default async function PostPage({ params }: { params: { slug: string } })
           </article>
           <aside className="hidden xl:block">
             <div className="sticky top-28">
-              <div className="mb-8">
-                <RelatedLinks links={post.related} />
-              </div>
               <PostToc variant="sidebar" />
             </div>
           </aside>
@@ -152,20 +148,17 @@ export default async function PostPage({ params }: { params: { slug: string } })
           {readNext.length > 0 && (
             <div className="mx-auto mt-16 max-w-4xl">
               <h2 className="meta text-stone">Read next</h2>
-              <div className="mt-4 grid grid-cols-1 gap-[3px] sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {readNext.map((p) => (
                   <Link
                     key={p.slug}
                     href={`/blog/${p.slug}`}
-                    className="group bg-navy p-6 text-cream transition-colors hover:bg-navy-2"
+                    className="group rounded-sm border border-ink/15 bg-white/40 p-6 text-ink transition-colors hover:border-gold"
                   >
-                    <div className="meta text-gold">
-                      {formatDate(p.date)} · {p.readingTime}
-                    </div>
-                    <h3 className="mt-2 text-xl font-extrabold leading-snug transition-colors group-hover:text-gold">
+                    <h3 className="text-xl font-extrabold leading-snug transition-colors group-hover:text-gold-deep">
                       {p.title}
                     </h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-on-navy">
+                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink/70">
                       {p.description}
                     </p>
                   </Link>
