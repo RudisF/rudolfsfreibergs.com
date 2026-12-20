@@ -19,6 +19,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const ogUrl = `/blog/${post.slug}/og?title=${encodeURIComponent(
     post.title
   )}&rt=${encodeURIComponent(post.readingTime)}`;
+  // Share preview: the post's banner photo, else its cover, else the text card.
+  // LinkedIn and Facebook skip WebP share images, so a JPG copy sits next to each WebP banner.
+  const shareImage = (post.hero ?? post.cover)?.replace(/\.webp$/, ".jpg") ?? ogUrl;
   return {
     title: post.title,
     description: post.description,
@@ -28,13 +31,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       description: post.description,
       type: "article",
       publishedTime: post.date,
-      images: [{ url: ogUrl, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: shareImage, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
-      images: [ogUrl],
+      images: [shareImage],
     },
   };
 }
@@ -82,7 +85,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
     dateModified: post.date,
     author: { "@type": "Person", name: post.author },
     url: `${base}/blog/${post.slug}`,
-    image: `${base}/blog/${post.slug}/og?title=${encodeURIComponent(
+    image: post.hero ?? post.cover ? `${base}${(post.hero ?? post.cover)!.replace(/\.webp$/, ".jpg")}` : `${base}/blog/${post.slug}/og?title=${encodeURIComponent(
       post.title
     )}&rt=${encodeURIComponent(post.readingTime)}`,
   };
