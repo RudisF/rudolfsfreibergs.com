@@ -14,6 +14,7 @@ export interface PostMeta {
   author: string;
   cover: string | null;
   hero: string | null;
+  related: { label: string; href: string }[];
   readingTime: string; // e.g. "5 min read"
 }
 
@@ -34,6 +35,9 @@ function parseFile(file: string): PostMeta {
     author: data.author ?? "Rudolfs Freibergs",
     cover: data.cover ?? null,
     hero: data.hero ?? null,
+    related: Array.isArray(data.related)
+      ? data.related.filter((r: any) => r && r.label && r.href)
+      : [],
     readingTime: typeof rt === "string" ? rt : String(rt),
   };
 }
