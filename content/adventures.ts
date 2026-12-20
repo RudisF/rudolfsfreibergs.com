@@ -45,7 +45,7 @@ export const adventures: Adventure[] = [
   {
     year: 2025,
     slug: "mauritania",
-    title: ["Solo across", "the Western Sahara"],
+    title: ["Solo across", "the western Sahara"],
     paragraphs: [
       "Burning with fever, a cigar between my teeth, I sat alone on the edge of an iron ore train, moving through hundreds of kilometers of nothing.",
       "Once a year, I go somewhere that strips away my credentials, my context, my certainties.",
