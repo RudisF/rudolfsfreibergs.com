@@ -77,7 +77,7 @@ export default function PostBackdrop({ theme }: { theme: PostTheme }) {
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 [clip-path:inset(0)]">
-      <div ref={root} className="fixed inset-0 overflow-hidden" style={{ backgroundColor: BASE[theme] }}>
+      <div ref={root} className="post-backdrop fixed inset-x-0 top-0 overflow-hidden" style={{ backgroundColor: BASE[theme] }}>
         <div
           ref={glow}
           className="absolute inset-x-0 -top-[10%] h-[150%] will-change-transform"

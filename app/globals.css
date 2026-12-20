@@ -154,3 +154,10 @@
 .post-theme-night .border-ink\/25,
 .post-theme-night .border-ink\/40 { border-color: rgba(237, 230, 214, 0.2); }
 .post-theme-night [data-post-body] > p:first-of-type { color: #F5EFE2; }
+
+/* Full-screen page heroes (home, adventures): one size everywhere.
+   lvh = the full screen behind Safari's floating toolbar, so no strip of the next section shows. */
+.hero-full { height: 100vh; height: 100lvh; min-height: 560px; }
+
+/* Blog backdrop: cover the full screen on iPhone Safari, including behind the floating toolbar. */
+.post-backdrop { height: 100vh; height: 100lvh; }
