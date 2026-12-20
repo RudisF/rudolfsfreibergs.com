@@ -13,6 +13,7 @@ export interface PostMeta {
   tags: string[];
   author: string;
   cover: string | null;
+  hero: string | null;
   readingTime: string; // e.g. "5 min read"
 }
 
@@ -32,6 +33,7 @@ function parseFile(file: string): PostMeta {
     tags: Array.isArray(data.tags) ? data.tags : [],
     author: data.author ?? "Rudolfs Freibergs",
     cover: data.cover ?? null,
+    hero: data.hero ?? null,
     readingTime: typeof rt === "string" ? rt : String(rt),
   };
 }

@@ -93,24 +93,38 @@ export default async function PostPage({ params }: { params: { slug: string } })
       />
       <ReadingProgress />
 
-      <header className="bg-navy px-6 pb-9 pt-8 md:px-10 md:pb-11 md:pt-10">
-        <div className="mx-auto max-w-[42rem]">
-          <Link href="/blog" className="meta text-gold transition-colors hover:text-cream">
-            ← Notes
-          </Link>
-          <h1 className="mt-5 text-[clamp(1.75rem,4.4vw,2.5rem)] font-extrabold leading-[1.12] tracking-[-0.02em] text-cream">
-            {post.title}
-          </h1>
-          <p className="mt-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-on-navy">
-            <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingTime}
-          </p>
+      <header className="relative isolate overflow-hidden bg-navy text-cream">
+        {post.hero ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={post.hero}
+            alt=""
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_50%]"
+          />
+        ) : null}
+        <div
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/80 via-navy/25 to-transparent"
+          aria-hidden
+        />
+        <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+          <div className="mx-auto flex min-h-[250px] max-w-[42rem] flex-col justify-end pb-8 pt-10 md:min-h-[290px] md:pb-10">
+            <Link href="/blog" className="meta text-cream/80 transition-colors hover:text-gold">
+              ← Notes
+            </Link>
+            <h1 className="mt-4 text-[clamp(1.8rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-cream [text-shadow:0_1px_18px_rgba(5,9,23,0.55)]">
+              {post.title}
+            </h1>
+            <p className="mt-3 text-sm font-semibold text-on-navy">
+              <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingTime}
+            </p>
+          </div>
         </div>
       </header>
 
       <div className="bg-[#F3EFE4] text-ink">
-        <Container className="py-10 md:py-14">
+        <Container className="pb-10 pt-8 md:pb-14 md:pt-10">
           <article className="mx-auto max-w-[42rem]">
-            <div className="prose prose-ink prose-lg prose-h2:mb-3 prose-h2:mt-11 prose-h2:text-[1.5rem] prose-h2:font-bold prose-h2:leading-snug prose-h2:tracking-[-0.015em] prose-p:my-4 prose-ol:my-3 prose-ul:my-3 prose-li:my-1 prose-p:leading-[1.8] prose-li:leading-[1.75] prose-img:mx-auto prose-img:my-8 prose-img:block prose-img:max-h-[560px] prose-img:w-auto prose-img:max-w-full prose-img:rounded-sm [&_p:has(img)]:mb-8 [&_p:has(img)]:text-center [&_p:has(img)]:text-base [&_p:has(img)]:italic [&_p:has(img)]:text-stone [&_li>p]:my-0 [&_p:has(+ol)]:mb-2 [&_p:has(+ul)]:mb-2 [&>p:first-of-type]:text-[1.4rem] [&>p:first-of-type]:font-semibold [&>p:first-of-type]:leading-snug [&>p:first-of-type]:text-ink">
+            <div className="prose prose-ink prose-lg prose-h2:mb-3 prose-h2:mt-11 prose-h2:text-[1.5rem] prose-h2:font-bold prose-h2:leading-snug prose-h2:tracking-[-0.015em] prose-p:my-4 prose-ol:my-3 prose-ul:my-3 prose-li:my-1 prose-p:leading-[1.8] prose-li:leading-[1.75] prose-blockquote:my-10 prose-blockquote:border-l-4 prose-blockquote:border-gold prose-blockquote:pl-6 prose-blockquote:text-[1.45rem] prose-blockquote:font-semibold prose-blockquote:leading-snug [&_blockquote_p::before]:content-none [&_blockquote_p::after]:content-none [&_blockquote_p]:my-0 sm:[&_ol]:columns-2 sm:[&_ol]:gap-x-10 [&_ol>li]:break-inside-avoid prose-img:mx-auto prose-img:my-8 prose-img:block prose-img:max-h-[560px] prose-img:w-auto prose-img:max-w-full prose-img:rounded-sm [&_p:has(img)]:mb-8 [&_p:has(img)]:text-center [&_p:has(img)]:text-base [&_p:has(img)]:italic [&_p:has(img)]:text-stone [&_li>p]:my-0 [&_p:has(+ol)]:mb-2 [&_p:has(+ul)]:mb-2 [&>p:first-of-type]:text-[1.4rem] [&>p:first-of-type]:font-semibold [&>p:first-of-type]:leading-snug [&>p:first-of-type]:text-ink">
               <Content />
             </div>
 
