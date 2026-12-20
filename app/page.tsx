@@ -148,9 +148,10 @@ export default function HomePage() {
           </h1>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
             <p className="max-w-[640px] text-lg leading-relaxed text-cream md:text-xl">
-              I write to turn raw internal moments into reflections where readers feel understood.
+              I&apos;m Rudolfs. I find tools and meaningful experiences, try them on myself and keep
+              what works. These are my notes.
             </p>
-            <Link href="/adventures" className="btn-gold self-start md:self-auto">
+            <Link href="/blog" className="btn-gold self-start md:self-auto">
               Read my notes <span aria-hidden>→</span>
             </Link>
           </div>
@@ -179,14 +180,24 @@ export default function HomePage() {
           </h2>
           <div className="flex max-w-[600px] flex-col gap-5 text-base leading-relaxed text-on-sand md:text-lg">
             <p>
-              My days run on the high-demand rhythm of enterprise IT and B2B marketing, on the world
-              stage.
+              I&apos;m Rudolfs, from Latvia. For years I&apos;ve worked in marketing and tech. I treat
+              my own life as a journey where the main goal is to follow my inner voice and be happy.
+              Along the way I find tools and meaningful experiences, try them on myself and keep what
+              works.
             </p>
-            <p>
-              To stay whole, I balance that intensity with solo adventures that help me fix my
-              trajectory. They are my strongest tool for exploring my inner self and aligning with
-              the world and my values.
-            </p>
+            <ul className="flex list-none flex-col gap-2 p-0">
+              <li>
+                <strong>Peru:</strong> my initiation into manhood, and overcoming a great loss.
+              </li>
+              <li>
+                <strong>Mauritania:</strong> my first real burnout. I went alone to trust my own
+                decisions again and fix the direction of my life.
+              </li>
+              <li>
+                <strong>Nepal:</strong> friendship, what Buddhism teaches us, and deeper knowledge of
+                meditation and sound therapy.
+              </li>
+            </ul>
             <p>
               Sitting in meditation at Kopan Monastery in Nepal, I decided to bring these stories
               and notes into public view.
@@ -224,8 +235,9 @@ export default function HomePage() {
             What I do <span className="whitespace-nowrap text-gold">for a living</span>
           </h2>
           <p className="max-w-[560px] text-base leading-relaxed text-on-navy md:text-[19px]">
-            After Nepal, I started my own B2B marketing consultancy, working as a fractional GTM
-            lead and CMO for companies that come to me through referrals.
+            After Nepal, I started B:Engage, my own B2B go-to-market practice. I work 1:1 as a
+            fractional strategist on ABM, outbound and marketing operations, with 2-3 clients at a
+            time.
           </p>
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
             <p
@@ -252,6 +264,10 @@ export default function HomePage() {
             <span className="whitespace-nowrap text-gold">M-shape</span>
           </h2>
           <div className="flex flex-col gap-4 text-base leading-relaxed text-on-navy md:pb-2 md:text-[19px]">
+            <p>
+              M-shape is my philosophy. We live with too much information and too many
+              opportunities, so I chose to build my life M-shaped.
+            </p>
             <p>
               The T-shaped professional has one deep area of expertise. The M-shape has more than
               one peak.
@@ -303,12 +319,12 @@ export default function HomePage() {
             id="travel-heading"
             className="display text-[clamp(2.75rem,5.3vw,4.75rem)] text-cream"
           >
-            Places that <span className="text-gold">don&apos;t care</span> about you
+            Solo, <span className="text-gold">once a year</span>
           </h2>
           <p className="text-base leading-relaxed text-cream md:text-[19px]">
-            Once a year I leave the context behind. Wandering through places that don&apos;t care
-            about you is one of the reliable ways to build conviction in the choices you make when
-            you come home.
+            Once a year I travel solo to fix the direction of my life. Alone, every decision is
+            mine: where to sleep, who to trust, when to keep going. There is nobody to hand the
+            decision to. That&apos;s how I learn to trust my own judgement again.
           </p>
           <Link href="/adventures" className="btn-gold self-start">
             See the adventures <span aria-hidden>→</span>
