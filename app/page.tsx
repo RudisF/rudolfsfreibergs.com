@@ -133,8 +133,10 @@ export default function HomePage() {
       {/* ── Hero: video unchanged ─────────────────────────────────────── */}
       <section className="hero-full relative flex flex-col justify-end overflow-hidden bg-black">
         <HeroVideo
-          src="/images/about/Hero_video/Rudolfsfreibergs.webm"
-          poster="/images/about/Nepal_Rudolfs_Freibergs.JPG"
+          src="/images/about/Hero_video/hero-1080.mp4"
+          srcMobile="/images/about/Hero_video/hero-mobile.mp4"
+          poster="/images/about/Hero_video/hero-poster.webp"
+          posterMobile="/images/about/Hero_video/hero-poster-mobile.webp"
         />
         <div
           className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-navy/15 from-30% to-navy/90"
