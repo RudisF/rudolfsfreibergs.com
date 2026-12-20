@@ -158,3 +158,6 @@
 /* Full-screen page heroes (home, adventures): one size everywhere.
    lvh = the full screen behind Safari's floating toolbar, so no strip of the next section shows. */
 .hero-full { height: 100vh; height: 100lvh; min-height: 560px; }
+
+/* Blog backdrop: cover the full screen on iPhone Safari, including behind the floating toolbar. */
+.post-backdrop { height: 100vh; height: 100lvh; }

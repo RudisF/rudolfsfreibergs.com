@@ -62,6 +62,7 @@ function Card({ post }: { post: PostMeta }) {
           {post.title}
         </h2>
         <p className="line-clamp-3 text-base leading-relaxed text-on-navy">{post.description}</p>
+        <span className="meta mt-1 text-gold transition-colors group-hover:text-cream">Read the note <span aria-hidden>→</span></span>
       </div>
     </Link>
   );
