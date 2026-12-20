@@ -26,6 +26,8 @@ export interface PostMeta {
   summary: string | null;
   /** Question/answer pairs parsed from the post's FAQ section. */
   faqs: { q: string; a: string }[];
+  /** Background theme for the post page. */
+  theme: "paper" | "desert" | "night";
 }
 
 function plain(md: string) {
@@ -74,6 +76,7 @@ function parseFile(file: string): PostMeta {
     updated: data.updated ? new Date(data.updated).toISOString() : dateValue.toISOString(),
     summary: typeof data.summary === "string" ? data.summary : null,
     faqs: parseFaqs(content),
+    theme: data.theme === "night" || data.theme === "desert" ? data.theme : "paper",
   };
 }
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import ReadingProgress from "@/components/blog/ReadingProgress";
 import ShareRow from "@/components/blog/ShareRow";
+import PostBackdrop from "@/components/blog/PostBackdrop";
 import PostToc from "@/components/blog/PostToc";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 
@@ -163,7 +164,8 @@ export default async function PostPage({ params }: { params: { slug: string } })
         </div>
       </header>
 
-      <div className="bg-[#F3EFE4] text-ink">
+      <div className={`post-theme-${post.theme} relative isolate text-ink`}>
+        <PostBackdrop theme={post.theme} />
         <Container className="pb-10 pt-8 md:pb-14 md:pt-10">
           <div className="mx-auto max-w-[42rem] xl:grid xl:max-w-none xl:grid-cols-[minmax(0,42rem)_15rem] xl:justify-center xl:gap-16">
           <article className="mx-auto w-full max-w-[42rem] xl:col-start-1">
