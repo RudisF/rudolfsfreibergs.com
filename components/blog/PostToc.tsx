@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface Item {
   id: string;
@@ -42,6 +42,16 @@ export default function PostToc({
 }) {
   const [items, setItems] = useState<Item[]>([]);
   const [active, setActive] = useState<string>("");
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || !active) return;
+    const link = nav.querySelector<HTMLElement>(`a[href="#${active}"]`);
+    if (!link) return;
+    const top = link.offsetTop - nav.clientHeight / 3;
+    nav.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }, [active]);
 
   useEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-post-body]");
@@ -146,7 +156,7 @@ export default function PostToc({
   }
 
   return (
-    <nav aria-label="Table of contents" className="max-h-[calc(100vh-7rem)] overflow-y-auto pr-1">
+    <nav ref={navRef} aria-label="Table of contents" className="relative max-h-[calc(100vh-7rem)] overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <p className="mb-3 text-[0.95rem] font-bold text-stone">{title}</p>
       {list}
     </nav>
