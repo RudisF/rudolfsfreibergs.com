@@ -19,9 +19,9 @@ function Feature({ post }: { post: PostMeta }) {
       className="group grid grid-cols-1 text-cream lg:min-h-[620px] lg:grid-cols-2"
     >
       <div className="relative min-h-[300px] overflow-hidden bg-gold">
-        {post.cover ? (
+        {(post.hero ?? post.cover) ? (
           <Image
-            src={post.cover}
+            src={(post.hero ?? post.cover)!}
             alt=""
             fill
             priority
@@ -47,9 +47,9 @@ function Card({ post }: { post: PostMeta }) {
   return (
     <Link href={`/blog/${post.slug}`} className="group flex flex-col bg-navy-2 text-cream">
       <div className="relative h-[240px] overflow-hidden bg-gold">
-        {post.cover ? (
+        {(post.hero ?? post.cover) ? (
           <Image
-            src={post.cover}
+            src={(post.hero ?? post.cover)!}
             alt=""
             fill
             sizes="(min-width: 768px) 33vw, 100vw"

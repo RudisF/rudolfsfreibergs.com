@@ -104,7 +104,8 @@ export default async function PostPage({ params }: { params: { slug: string } })
           <img
             src={post.hero}
             alt=""
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_28%]"
+            className="absolute inset-0 -z-20 h-full w-full object-cover"
+            style={{ objectPosition: post.heroPosition ?? "50% 50%" }}
           />
         ) : null}
         <div

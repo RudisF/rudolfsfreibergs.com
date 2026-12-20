@@ -14,6 +14,8 @@ export interface PostMeta {
   author: string;
   cover: string | null;
   hero: string | null;
+  /** CSS object-position for the banner, e.g. "50% 0%". Default keeps the old framing. */
+  heroPosition: string | null;
   related: { label: string; href: string }[];
   readingTime: string; // e.g. "5 min read"
   /** Optional position on /blog: 1 is the lead post. Posts without it follow, newest first. */
@@ -37,6 +39,7 @@ function parseFile(file: string): PostMeta {
     author: data.author ?? "Rudolfs Freibergs",
     cover: data.cover ?? null,
     hero: data.hero ?? null,
+    heroPosition: typeof data.heroPosition === "string" ? data.heroPosition : null,
     related: Array.isArray(data.related)
       ? data.related.filter((r: any) => r && r.label && r.href)
       : [],
