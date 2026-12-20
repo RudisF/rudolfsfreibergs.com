@@ -17,6 +17,8 @@ export interface Adventure {
   /** Text panel on the left or the right of the mosaic. */
   textSide: "left" | "right";
   tone: "sand" | "navy";
+  /** Optional link to the story, shown under the text. */
+  cta?: { label: string; href: string };
 }
 
 export const adventures: Adventure[] = [
@@ -71,6 +73,7 @@ export const adventures: Adventure[] = [
     ],
     textSide: "left",
     tone: "navy",
+    cta: { label: "Read the story", href: "/blog/why-burnout-sent-me-to-the-sahara-alone" },
   },
   {
     year: 2017,

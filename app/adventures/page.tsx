@@ -97,6 +97,11 @@ function Chapter({ a }: { a: Adventure }) {
           <p key={p.slice(0, 24)}>{p}</p>
         ))}
       </div>
+      {a.cta ? (
+        <Link href={a.cta.href} className="btn-gold mt-2 self-start">
+          {a.cta.label} <span aria-hidden>→</span>
+        </Link>
+      ) : null}
     </div>
   );
 
