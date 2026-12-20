@@ -240,9 +240,9 @@ export default function HomePage() {
               Nepal, I started B:Engage, my own practice. I work 1:1 with 2-3 clients at a time.
             </p>
             <p>
-              Before that, I spent 6 years at a global eCommerce agency. I built its account
-              management from zero to 130+ enterprise accounts, including Puma, The New York Times,
-              the MET and Laderach, and hosted executive roundtables in Dubai, Zurich and London.
+              Before that, I spent 6 years at a global eCommerce agency, working with brands like
+              Puma, the MET Museum and Laderach, and hosted executive roundtables in Dubai, Zurich and
+              the Baltics.
             </p>
           </div>
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
