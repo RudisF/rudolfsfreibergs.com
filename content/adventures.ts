@@ -55,7 +55,7 @@ export const adventures: Adventure[] = [
       { src: "/images/adventures/Mauritania_Main.JPG", alt: "On the iron ore train at sunset" },
       {
         src: "/images/adventures/Mauritania_5.JPG",
-        alt: "With camel herders in the Sahara",
+        alt: "With camel traders at the Nouakchott camel market, Mauritania",
         position: "50% 45%",
       },
       {
